@@ -17,8 +17,8 @@ class FunctionCalling {
         try {
             req.params = { skill: params.skill };
             req.query = params;
-            const { data }: any = await CallsController.getCalls(req, res);
-            return data.data[0];
+            // const { data }: any = await CallsController.getCalls(req, res);
+            return ;
         } catch (error: any) {
             throw new ApiError(error.status, error.message);
         }
