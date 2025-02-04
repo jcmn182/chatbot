@@ -1,0 +1,23 @@
+{
+    "prettier.singleQuote": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": "explicit"
+    },
+    "eslint.validate": ["javascript"],
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "[javascript]": {
+      "editor.tabSize": 4,
+      "editor.formatOnSave": true
+    },
+    "prettier.tabWidth": 4,
+    "prettier.useTabs": false,
+    "editor.quickSuggestions": {
+      "other": true,
+      "comments": false,
+      "strings": true,
+    },
+    "endOfLine": "crlf",
+    "cSpell.words": [
+      "openai"
+    ]
+  }
