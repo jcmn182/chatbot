@@ -23,9 +23,7 @@ export function getThreadMessagesValidation() {
 
 export function createAssistant() {
     return createValidation([
-        body('name')
-            .isString()
-            .withMessage('name must be a string'),
+        body('name').isString().withMessage('name must be a string'),
     ]);
 }
 

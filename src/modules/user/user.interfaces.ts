@@ -1,4 +1,5 @@
-import { Document, Model, Types } from 'mongoose';
+import { Types } from 'mongoose';
+
 export interface IUser {
     _id?: Types.ObjectId;
     name: string;
@@ -6,9 +7,9 @@ export interface IUser {
     timeZone: string;
     createAt: Date;
     active?: boolean;
-    stats?:{
+    stats?: {
         tokenUsage: number;
-    }
+    };
 }
 
 export type UpdateUserBody = Partial<IUser>;

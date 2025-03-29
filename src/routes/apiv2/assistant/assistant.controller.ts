@@ -1,10 +1,8 @@
 import { Request, Response } from 'express';
 import httpStatus from 'http-status';
-import { Types } from 'mongoose';
 import fs from 'fs';
 import AssistantServices from '../../../modules/assistant/assistant.service';
 import openAI from '../../../modules/common/plugins/openai/openAI';
-import { ApiError } from '../../../modules/errors';
 import {
     IChatParams,
     INewFile,
@@ -14,14 +12,11 @@ import { File } from '../../../@types/express';
 
 class AssistantController {
     static async chat(req: Request, res: Response) {
-       const { message, threadId } = req.body;
+        const { message, threadId } = req.body;
         const { userId } = req;
-        const id: Types.ObjectId = new Types.ObjectId(req.params.id);
 
-        const assistant = await AssistantServices.getAssistant(
-            id
-        );
-       const { authorization, userauthorization } = req.headers as any;
+        const assistant = await AssistantServices.getAssistant(userId);
+        const { authorization, userauthorization } = req.headers as any;
         const headers = { authorization, userauthorization, userId };
         const chatParams: IChatParams = {
             userId,
@@ -30,35 +25,32 @@ class AssistantController {
             threadId,
             headers,
         };
-        const response = await AssistantServices.chat(
-            chatParams,
-        );
+        const response = await AssistantServices.chat(chatParams);
         await AssistantServices.saveTokens(userId, response.totalTokens);
 
         res.respond({ response }, httpStatus.OK);
     }
 
     static async createAssistant(req: Request, res: Response) {
-        const { userId } = req ;
+        const { userId } = req;
         const { name } = req.body;
 
         const assistantCreated = await AssistantServices.createAssistant(
             userId,
             name
         );
-        const newAssistant = await openAI.getAssistant(assistantCreated.assistantId);
+        const newAssistant = await openAI.getAssistant(
+            assistantCreated.assistantId
+        );
         res.respond({ newAssistant }, httpStatus.OK);
     }
 
     static async uploadFile(req: Request, res: Response) {
-
         const { userId } = req;
 
         const files = Array.isArray(req.files!.file)
             ? req.files!.file
             : ([req.files!.file] as unknown as File[]);
-
-        const id: Types.ObjectId = new Types.ObjectId(req.body.id);
 
         const filePaths: string[] = await Promise.all(
             files.map(async (file) => {
@@ -75,8 +67,7 @@ class AssistantController {
             userId,
             filePath: filePaths,
             fileNames,
-            id,
-        }
+        };
 
         const assistantUpdated = await AssistantServices.upLoadFileToAssistant(
             newFile

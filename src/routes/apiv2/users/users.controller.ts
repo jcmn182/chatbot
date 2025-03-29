@@ -1,15 +1,13 @@
 import { Request, Response } from 'express';
 import httpStatus from 'http-status';
 import { Types } from 'mongoose';
-import {
-    IUser,
-} from '../../../modules/user/user.interfaces';
+import { IUser } from '../../../modules/user/user.interfaces';
 import UserServices from '../../../modules/user/user.service';
 import Firebase from '../../../modules/common/plugins/firebase';
 
 class UserController {
     public static async create(req: Request, res: Response): Promise<void> {
-        const { name, email, role, timeZone, password, createAt } = req.body;
+        const { name, email, timeZone, password, createAt } = req.body;
         const userId = new Types.ObjectId();
         const user: IUser = {
             _id: userId,
@@ -18,8 +16,8 @@ class UserController {
             timeZone,
             createAt,
         };
-    
-          const   createdUser = await UserServices.create(user);
+
+        const createdUser = await UserServices.create(user);
 
         if (createdUser) {
             await Firebase.createUser({
@@ -28,10 +26,7 @@ class UserController {
                 password,
                 displayName: name,
             });
-
         }
-
-
 
         res.status(httpStatus.CREATED).json({
             status: 'success',
@@ -63,7 +58,6 @@ class UserController {
             data: user,
         });
     }
-
 }
 
 export default UserController;

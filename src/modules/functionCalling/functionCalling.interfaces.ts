@@ -15,3 +15,9 @@ export enum ModelTypes {
     gpt4 = 'gpt-4',
     gpt40314 = 'gpt-4-0314',
 }
+
+export interface INewClient {
+    name: string;
+    email: string | '';
+    number: string | '';
+}
