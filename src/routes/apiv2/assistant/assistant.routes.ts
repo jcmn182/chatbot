@@ -11,16 +11,12 @@ class ChatRoutes {
     public router: Router = Router({ mergeParams: true });
 
     constructor() {
+        this.router.post('/chat', chatValidation(), ChatController.chat);
         this.router.post(
             '/upload',
             uploadFileValidation(),
             fileUploadMiddleware('file'),
             ChatController.uploadFile
-        );
-        this.router.post(
-            '/chat/:id',
-            chatValidation(),
-            ChatController.chat
         );
         this.router.post(
             '/',

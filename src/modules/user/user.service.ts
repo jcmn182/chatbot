@@ -1,12 +1,8 @@
 import { Types } from 'mongoose';
 import httpStatus from 'http-status';
-import User from './user.model';
-import {
-    UpdateUserBody,
-    IUser,
-} from './user.interfaces';
+import User, { IUserDocument } from './user.model';
+import { UpdateUserBody, IUser } from './user.interfaces';
 import ApiError from '../errors/ApiError';
-import { IUserDocument } from './user.model';
 
 class UserServices {
     public static async getById(
@@ -22,7 +18,7 @@ class UserServices {
     public static async create(user: IUser): Promise<IUser> {
         const { email } = user;
         const existingUser = await User.findOne({
-             email ,
+            email,
         });
         if (existingUser) {
             throw new ApiError(

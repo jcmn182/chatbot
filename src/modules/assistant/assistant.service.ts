@@ -5,35 +5,32 @@ import {
     IChatParams,
     INewFile,
     ThreadResponse,
+    IClientData,
 } from './assistant.interface';
 import openAI from '../common/plugins/openai/openAI';
 import { ApiError } from '../errors';
 import Assistant from './assistant.model';
 import UserServices from '../user/user.service';
-import { IClientData } from '../assistant/assistant.interface';
 
 class AssistantServices {
-    public static async getAssistant(id: Types.ObjectId) {
-        const assistant = await Assistant.findOne({ _id: id });
+    public static async getAssistant(userId: Types.ObjectId) {
+        const assistant = await Assistant.findOne({ userId });
         if (!assistant) {
-            throw new ApiError(
-                httpStatus.NOT_FOUND,
-                'Assistant not found'
-            );
+            throw new ApiError(httpStatus.NOT_FOUND, 'Assistant not found');
         }
         return assistant;
     }
 
     public static async createAssistant(
         user_id: Types.ObjectId,
-        name: string,
+        name: string
     ): Promise<any> {
-           
-            const assistant = await openAI.createAssistant(user_id, name);
-             const newAssistant = {
-                userId: new Types.ObjectId(user_id),
-                name: name,
-                assistantId: assistant.id,}
+        const assistant = await openAI.createAssistant(user_id, name);
+        const newAssistant = {
+            userId: new Types.ObjectId(user_id),
+            name,
+            assistantId: assistant.id,
+        };
 
         const assistantCreated = await Assistant.create(newAssistant);
 
@@ -76,28 +73,25 @@ class AssistantServices {
 
     static async saveTokens(userId: Types.ObjectId, tokens: number) {
         const user = await UserServices.getById(userId);
-        
+
         user!.stats!.tokenUsage += tokens;
 
         await user!.save();
     }
 
-    static async saveFileNames(userId: Types.ObjectId, id: Types.ObjectId, files: string[]) {
+    static async saveFileNames(userId: Types.ObjectId, files: string[]) {
         const assistant = await Assistant.updateOne(
-            { _id: id, userId },
+            { userId },
             { $set: { files } }
         );
 
         return assistant;
     }
 
-    static async upLoadFileToAssistant(
-        newFile: INewFile
-    ) {
-        const { userId, filePath, fileNames, id } = newFile;
-        const assistant: IAssistant | null =
-            await this.getAssistant(id);
-        await this.saveFileNames(userId, id, fileNames);
+    static async upLoadFileToAssistant(newFile: INewFile) {
+        const { userId, filePath, fileNames } = newFile;
+        const assistant: IAssistant | null = await this.getAssistant(userId);
+        await this.saveFileNames(userId, fileNames);
         const file: string | null = await openAI.upLoadFileToAssistant(
             assistant.assistantId,
             filePath,
@@ -110,13 +104,14 @@ class AssistantServices {
         assistantId: Types.ObjectId,
         clientData: IClientData
     ) {
-       const assistant = await Assistant.findOne({ _id: assistantId });
-       if (!assistant) {
-        throw new Error('Assistant not found');
-        
-    }
-    assistant.clients!.push(clientData);
-    await assistant.save();
+        const assistant = await Assistant.findOne({ _id: assistantId });
+        if (!assistant) {
+            throw new Error('Assistant not found');
+        }
+
+        assistant.clients!.push(clientData);
+        await assistant.save();
     }
 }
+
 export default AssistantServices;

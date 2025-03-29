@@ -3,6 +3,7 @@ import OpenAIClient from 'openai';
 import fs from 'fs';
 import config from 'config';
 import httpStatus from 'http-status';
+import { Types } from 'mongoose';
 import { ApiError } from '../../../errors';
 import {
     ASSISTANT_INSTRUCTIONS,
@@ -14,8 +15,8 @@ import {
     ThreadResponse,
     UpdateAssistant,
 } from '../../../assistant/assistant.interface';
-import { Types } from 'mongoose';
 import functionsDefinitions from './functionCalling/functions';
+import { storeUserData } from './functionCalling/toolsDefinition';
 
 function throwApiError() {
     throw new ApiError(
@@ -83,15 +84,14 @@ class OpenAI {
         return runResponse;
     }
 
-    public async createAssistant( user_id: Types.ObjectId,
-        name: string,) {
+    public async createAssistant(user_id: Types.ObjectId, name: string) {
         const assistantResponse =
             await this.openAiClient.beta.assistants.create({
                 instructions: ASSISTANT_INSTRUCTIONS,
                 model: 'gpt-4o-mini-2024-07-18',
                 name,
                 description: `Assistant created by user ${user_id}`,
-                tools: [{ type: 'file_search' }],
+                tools: [{ type: 'file_search' }, storeUserData],
             });
         return assistantResponse;
     }

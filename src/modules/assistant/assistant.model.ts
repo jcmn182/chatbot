@@ -2,7 +2,9 @@ import { Schema, Types, Document, Model } from 'mongoose';
 import { app } from '../db.module';
 import { IAssistant } from './assistant.interface';
 
-interface IAssistantDocument extends IAssistant, Document { _id: Types.ObjectId; }
+interface IAssistantDocument extends IAssistant, Document {
+    _id: Types.ObjectId;
+}
 
 const AssistantSchema: Schema = new Schema({
     name: { type: String, required: true },

@@ -2,10 +2,7 @@ import { Application } from 'express';
 import httpStatus from 'http-status';
 import ApiRoutesV2 from './apiv2/api.routes';
 import { ApiError } from '../modules/errors';
-import {
-    apiBasicAuthorization,
-    appApiKeyAuthorization,
-} from '../middlewares/auth';
+import { apiBasicAuthorization } from '../middlewares/auth';
 
 export default class Routes {
     public app: Application;
@@ -15,7 +12,11 @@ export default class Routes {
     }
 
     public setRoutes(): void {
-        this.app.use('/assistant/v1', apiBasicAuthorization, ApiRoutesV2.router);
+        this.app.use(
+            '/assistant/v1',
+            apiBasicAuthorization,
+            ApiRoutesV2.router
+        );
 
         this.app.get('/', (req, res) => {
             res.respond(
