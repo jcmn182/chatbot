@@ -19,7 +19,7 @@ class FunctionCallingController {
             number: number || '',
         };
 
-        const newClientSaved = FunctionCallingServices.storeClientsData(
+        const newClientSaved = await FunctionCallingServices.storeClientsData(
             userId,
             newClient
         );
