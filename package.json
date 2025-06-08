@@ -7,7 +7,7 @@
         "build": "tsc",
         "start:dev": "NODE_ENV=development nodemon --exec ts-node --files src/index.ts",
         "start": "node build/index.js",
-        "lint": "eslint . --ext .ts",
+        "lint": "eslint .",
         "lint:fix": "eslint . --fix"
     },
     "keywords": [],
