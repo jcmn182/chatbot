@@ -17,7 +17,7 @@ class AssistantController {
 
         const assistant = await AssistantServices.getAssistant(userId);
         const { authorization, userauthorization } = req.headers as any;
-        const headers = { authorization, userauthorization, userId };
+        const headers = { authorization, userauthorization, userId: userId.toString() };
         const chatParams: IChatParams = {
             userId,
             assistant: assistant as any,

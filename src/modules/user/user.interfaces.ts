@@ -10,6 +10,9 @@ export interface IUser {
     stats?: {
         tokenUsage: number;
     };
+    google?: {
+        refreshToken?: string;
+    };
 }
 
 export type UpdateUserBody = Partial<IUser>;
