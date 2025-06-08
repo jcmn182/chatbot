@@ -1,6 +1,6 @@
 # ASSISTANT
 
-Api REST hecho con typescript, express y MongoDd para el proyecto de Assistant
+Api REST hecho con TypeScript, Express y MongoDB para el proyecto de Assistant
 
 ## Setup
 

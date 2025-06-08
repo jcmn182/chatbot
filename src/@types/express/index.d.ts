@@ -1,5 +1,6 @@
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import * as express from 'express';
+import { Types } from 'mongoose';
 
 export interface File {
     name: string;
@@ -19,7 +20,6 @@ declare global {
             respond: (data: any, status: number) => void;
         }
         interface Request {
-            role: Role;
             userId: Types.ObjectId;
             metadata: any;
             files?: { [key: string]: File };

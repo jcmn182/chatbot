@@ -15,4 +15,4 @@ class GoogleCalendarRoutes {
     }
 }
 
-export default GoogleCalendarRoutes;
+export default new GoogleCalendarRoutes();
