@@ -1,10 +1,10 @@
 import { Request, Response } from 'express';
 import httpStatus from 'http-status';
 import { Types } from 'mongoose';
-import GoogleOAuthService, {
-    GoogleUserCalendarService,
-} from '../services/googleCalendarService';
-import UserServices from '../services/UserServices';
+import GoogleOAuthService from '../../../modules/google/googleOAuth.service';
+import GoogleUserCalendarService from '../../../modules/google/googleUserCalendar.service';
+import UserServices from '../../../modules/user/user.service';
+import { google } from 'googleapis';
 
 class GoogleController {
     // POST /calendar/event

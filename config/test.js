@@ -6,7 +6,6 @@ module.exports = {
     authorization: {
         username: '',
         password: '',
-        userAuthorization: '',
     },
     mongodb: {
         uri: 'mongodb://localhost:27017',
@@ -16,7 +15,7 @@ module.exports = {
             type: '',
             project_id: '',
             private_key_id: '',
-            privateKey: '',
+            private_key: '',
             client_email: '',
             client_id: '',
             auth_uri: '',
