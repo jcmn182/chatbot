@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import httpStatus from 'http-status';
 import { Types } from 'mongoose';
+
 import { IUser } from '../../../modules/user/user.interfaces';
 import UserServices from '../../../modules/user/user.service';
 import Firebase from '../../../modules/common/plugins/firebase';

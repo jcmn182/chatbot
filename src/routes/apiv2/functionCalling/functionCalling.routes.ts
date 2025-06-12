@@ -1,4 +1,5 @@
 import { Router } from 'express';
+
 import FunctionCallingController from './functionCalling.controller';
 
 class FunctionCallingRoutes {

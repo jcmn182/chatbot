@@ -1,4 +1,5 @@
 import { param, body } from 'express-validator';
+
 import createValidation from '../common/plugins/createValidator';
 
 export function chatValidation() {

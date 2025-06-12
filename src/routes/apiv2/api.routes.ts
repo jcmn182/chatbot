@@ -1,4 +1,5 @@
 import { Router, IRouter } from 'express';
+
 import { firebaseAuth } from '../../middlewares/auth';
 import usersRoutes from './users/users.routes';
 import assistant from './assistant/assistant.routes';

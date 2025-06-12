@@ -5,6 +5,7 @@ import cors from 'cors';
 import config from 'config';
 import winston from 'winston';
 import fileUpload from 'express-fileupload';
+
 import Routes from '../routes/routes';
 import {
     uncaughtExceptionLogger,

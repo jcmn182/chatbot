@@ -1,4 +1,5 @@
 import { Schema, Types, Document, Model } from 'mongoose';
+
 import { app } from '../db.module';
 import { IUser } from './user.interfaces';
 

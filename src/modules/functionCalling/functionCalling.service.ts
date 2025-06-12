@@ -1,4 +1,5 @@
 import { Types } from 'mongoose';
+
 import { INewClient } from './functionCalling.interfaces';
 import Assistant from '../assistant/assistant.model';
 

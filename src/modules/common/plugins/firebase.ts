@@ -2,6 +2,7 @@ import firebaseAdmin from 'firebase-admin';
 import httpStatus from 'http-status';
 import { UserRecord } from 'firebase-admin/lib/auth/user-record';
 import config from 'config';
+
 import { ApiError } from '../../errors';
 
 class Firebase {

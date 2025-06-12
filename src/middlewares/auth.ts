@@ -3,6 +3,7 @@ import { Request, Response, NextFunction } from 'express';
 import config from 'config';
 import httpStatus from 'http-status';
 import admin from 'firebase-admin';
+
 import { ApiError } from '../modules/errors';
 
 export async function firebaseAuth(
