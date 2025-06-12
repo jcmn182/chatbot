@@ -15,12 +15,6 @@ export function chatValidation() {
     ]);
 }
 
-export function getThreadMessagesValidation() {
-    return createValidation([
-        param('threadId').isString().withMessage('threadId must be a string'),
-    ]);
-}
-
 export function createAssistant() {
     return createValidation([
         body('name')

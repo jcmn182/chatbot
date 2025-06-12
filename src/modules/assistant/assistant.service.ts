@@ -106,17 +106,5 @@ class AssistantServices {
         return file;
     }
 
-    public static async storeClientsData(
-        assistantId: Types.ObjectId,
-        clientData: IClientData
-    ) {
-       const assistant = await Assistant.findOne({ _id: assistantId });
-       if (!assistant) {
-        throw new Error('Assistant not found');
-        
-    }
-    assistant.clients!.push(clientData);
-    await assistant.save();
-    }
 }
 export default AssistantServices;

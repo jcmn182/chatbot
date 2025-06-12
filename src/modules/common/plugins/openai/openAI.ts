@@ -181,13 +181,6 @@ class OpenAI {
         return messages;
     }
 
-    public async updateAssistant(assistantId: string, fields: UpdateAssistant) {
-        return this.openAiClient.beta.assistants.update(assistantId, fields);
-    }
-
-    public async deleteAssistant(assistantId: string) {
-        await this.openAiClient.beta.assistants.del(assistantId);
-    }
 
     public async upLoadFileToAssistant(
         assistantId: string,

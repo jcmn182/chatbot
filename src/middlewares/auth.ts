@@ -60,18 +60,3 @@ export function apiBasicAuthorization(
 
     next();
 }
-export function appApiKeyAuthorization(
-    req: Request,
-    res: Response,
-    next: NextFunction
-) {
-    const appApiKeyHeader = req.header('app-api-key');
-    if (!appApiKeyHeader && typeof appApiKeyHeader !== 'string')
-        throw new ApiError(httpStatus.UNAUTHORIZED, 'Missing Api Key Header');
-
-    const appApiKey = config.get('authorization.appApiKey');
-    if (appApiKey !== appApiKeyHeader)
-        throw new ApiError(httpStatus.UNAUTHORIZED, 'Invalid Api Key Header');
-
-    next();
-}

@@ -39,30 +39,6 @@ class UserController {
         });
     }
 
-    public static async getMe(req: Request, res: Response): Promise<void> {
-        const { userId } = req;
-
-        const user = await UserServices.getById(userId);
-
-        res.status(httpStatus.OK).json({
-            status: 'success',
-            data: user,
-        });
-    }
-
-    public static async getUserById(
-        req: Request,
-        res: Response
-    ): Promise<void> {
-        const { id } = req.params;
-
-        const user = await UserServices.getById(id);
-
-        res.status(httpStatus.OK).json({
-            status: 'success',
-            data: user,
-        });
-    }
 
 }
 
