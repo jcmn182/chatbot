@@ -1,5 +1,6 @@
 import { Types } from 'mongoose';
 import httpStatus from 'http-status';
+
 import User, { IUserDocument } from './user.model';
 import { UpdateUserBody, IUser } from './user.interfaces';
 import ApiError from '../errors/ApiError';

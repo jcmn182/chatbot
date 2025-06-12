@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import httpStatus from 'http-status';
 import fs from 'fs';
+
 import AssistantServices from '../../../modules/assistant/assistant.service';
 import openAI from '../../../modules/common/plugins/openai/openAI';
 import {
@@ -17,7 +18,11 @@ class AssistantController {
 
         const assistant = await AssistantServices.getAssistant(userId);
         const { authorization, userauthorization } = req.headers as any;
-        const headers = { authorization, userauthorization, userId: userId.toString() };
+        const headers = {
+            authorization,
+            userauthorization,
+            userId: userId.toString(),
+        };
         const chatParams: IChatParams = {
             userId,
             assistant: assistant as any,

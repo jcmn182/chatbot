@@ -1,4 +1,5 @@
 import { Router } from 'express';
+
 import UserController from './users.controller';
 import { CreateUserValidations } from '../../../modules/user/user.validation';
 

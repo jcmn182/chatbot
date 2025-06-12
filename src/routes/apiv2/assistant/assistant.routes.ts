@@ -1,4 +1,5 @@
 import { Router } from 'express';
+
 import ChatController from './assistant.controller';
 import {
     chatValidation,
