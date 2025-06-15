@@ -31,13 +31,3 @@ export function CreateUserValidations() {
             .withMessage('createAt at must be a valid ISO 8601 date'),
     ]);
 }
-
-export function GetUserByIdValidations() {
-    return createValidation([
-        param('id').notEmpty().isMongoId().withMessage('id is required'),
-    ]);
-}
-
-export function UpdateUserValidations() {
-    return [param('id').notEmpty().isMongoId().withMessage('id is required')];
-}

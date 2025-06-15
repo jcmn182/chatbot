@@ -1,6 +1,6 @@
 import { Application } from 'express';
 import httpStatus from 'http-status';
-import ApiRoutesV2 from './apiv2/api.routes';
+import ApiRoutesV1 from './apiv1/api.routes';
 import { ApiError } from '../modules/errors';
 import { apiBasicAuthorization } from '../middlewares/auth';
 
@@ -15,7 +15,7 @@ export default class Routes {
         this.app.use(
             '/assistant/v1',
             apiBasicAuthorization,
-            ApiRoutesV2.router
+            ApiRoutesV1.router
         );
 
         this.app.get('/', (req, res) => {

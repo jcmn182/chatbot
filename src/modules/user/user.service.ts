@@ -30,19 +30,6 @@ class UserServices {
 
         return createdUser;
     }
-
-    public static async update(
-        userId: Types.ObjectId | string,
-        user: UpdateUserBody
-    ): Promise<IUser> {
-        const updatedUser = await User.findByIdAndUpdate(userId, user, {
-            new: true,
-        });
-        if (!updatedUser) {
-            throw new ApiError(httpStatus.NOT_FOUND, 'User not found');
-        }
-        return updatedUser;
-    }
 }
 
 export default UserServices;
