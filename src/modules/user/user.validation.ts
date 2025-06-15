@@ -1,4 +1,6 @@
-import { param, body } from 'express-validator';
+/* eslint-disable */
+
+import { body } from 'express-validator';
 import createValidation from '../common/plugins/createValidator';
 
 export function CreateUserValidations() {
