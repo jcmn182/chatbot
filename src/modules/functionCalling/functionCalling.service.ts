@@ -7,7 +7,6 @@ class FunctionCallingServices {
         userId: Types.ObjectId,
         newClient: INewClient
     ) {
-        console.log('Storing new client data:', newClient);
         const assistant = await Assistant.findOne({ userId });
         if (!assistant!.clients) {
             assistant!.clients = [];
