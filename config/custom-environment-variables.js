@@ -31,4 +31,9 @@ module.exports = {
     openAI: {
         token: 'OPENAI_TOKEN',
     },
+    google: {
+        clientId: 'GOOGLE_CALENDAR_CLIENT_ID',
+        clientSecret: 'GOOGLE_CALENDAR_CLIENT_SECRET',
+    },
+    
 };

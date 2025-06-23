@@ -1,6 +1,6 @@
 /* eslint-disable */
 
-import { body } from 'express-validator';
+import { body, checkExact } from 'express-validator';
 import createValidation from '../common/plugins/createValidator';
 
 export function CreateUserValidations() {
@@ -31,5 +31,28 @@ export function CreateUserValidations() {
             .optional()
             .isISO8601()
             .withMessage('createAt at must be a valid ISO 8601 date'),
+    ]);
+}
+
+
+export function UpdateUserValidations() {
+    return createValidation([
+        checkExact(
+            [
+                body('refreshToken')
+                    .exists()
+                    .withMessage('refreshToken is required'),
+                body('accessToken')
+                    .exists()
+                    .withMessage('accessToken is required'),
+                body('redirectUri')
+                    .exists()
+                    .withMessage('redirectUri is required'),
+            ],
+            {
+                message:
+                    'Invalid field, just refreshToken, accessToken, startAt and redirectUri are valid fields.',
+            }
+        ),
     ]);
 }

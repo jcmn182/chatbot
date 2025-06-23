@@ -31,4 +31,9 @@ module.exports = {
     openAI: {
         token: undefined,
     },
+    google: {
+        clientId: undefined,
+        clientSecret: undefined,
+    },
+    
 };
