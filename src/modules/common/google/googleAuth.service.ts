@@ -2,7 +2,7 @@
 import { google } from 'googleapis';
 import config from 'config';
 
-export class GoogleOAuthService {
+class GoogleOAuthService {
     static getOAuthClient(redirectUri: string) {
         return new google.auth.OAuth2(
             config.get<string>('google.clientId'),
@@ -32,3 +32,5 @@ export class GoogleOAuthService {
         return data;
     }
 }
+
+export default GoogleOAuthService;
