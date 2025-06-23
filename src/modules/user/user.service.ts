@@ -8,7 +8,7 @@ import {
     IUserGoogleCalendar,
 } from './user.interfaces';
 import ApiError from '../errors/ApiError';
-import { GoogleOAuthService } from '../common/google/googleAuth.service';
+import GoogleOAuthService from '../common/google/googleAuth.service';
 
 class UserServices {
     public static async getById(
