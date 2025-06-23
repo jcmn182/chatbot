@@ -33,6 +33,27 @@ class UserController {
             data: createdUser,
         });
     }
+
+    public static async connectGoogleCalendar(
+        req: Request,
+        res: Response
+    ): Promise<void> {
+        const { userId } = req;
+        const { refreshToken, redirectUri, accessToken } = req.body;
+
+        const result = await UserServices.connectUserCalendar({
+            userId,
+            refreshToken,
+            redirectUri,
+            accessToken,
+        });
+
+        res.status(httpStatus.OK).json({
+            success: true,
+            message: 'Google Calendar connected successfully.',
+            calendarId: result?.calendarId,
+        });
+    }
 }
 
 export default UserController;
