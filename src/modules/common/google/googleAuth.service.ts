@@ -1,6 +1,9 @@
 // services/GoogleOAuthService.ts
 import { google } from 'googleapis';
 import config from 'config';
+import httpStatus from 'http-status';
+import { ApiError } from '../../errors';
+import { RE_DIRECT_URI } from './google.interface';
 
 class GoogleOAuthService {
     static getOAuthClient(redirectUri: string) {
@@ -11,25 +14,27 @@ class GoogleOAuthService {
         );
     }
 
-    static async fromTokens(
-        accessToken: string,
-        refreshToken: string,
-        redirectUri: string
-    ) {
+    static async exchangeAuthCode(authCode: string, redirectUri: string) {
         const client = this.getOAuthClient(redirectUri);
+        const { tokens } = await client.getToken(authCode);
+
+        if (!tokens.access_token || !tokens.refresh_token) {
+            throw new ApiError(
+                httpStatus.CONFLICT,
+                'Missing access_token or refresh_token'
+            );
+        }
+
+        client.setCredentials(tokens);
+        return { client, tokens };
+    }
+
+    static async getClient(refreshToken: string) {
+        const client = this.getOAuthClient(RE_DIRECT_URI);
         client.setCredentials({
-            access_token: accessToken,
             refresh_token: refreshToken,
         });
         return client;
-    }
-
-    static async getPrimaryCalendar(client: any) {
-        const calendar = google.calendar({ version: 'v3', auth: client });
-        const { data } = await calendar.calendars.get({
-            calendarId: 'primary',
-        });
-        return data;
     }
 }
 
