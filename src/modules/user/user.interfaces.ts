@@ -1,7 +1,6 @@
 import { Document, Types } from 'mongoose';
 
 export interface IUserGoogleCalendar {
-    accessToken: string;
     refreshToken: string;
     tokenExpiry: Date | undefined;
     calendarId: string;
@@ -28,9 +27,9 @@ export interface IUser {
 
 export interface IGoogleCalendarConnectionUser {
     userId: Types.ObjectId | string;
-    accessToken: string;
+    accessToken?: string;
     refreshToken: string;
-    redirectUri: string;
+    redirectUri?: string;
 }
 
 export type UpdateUserBody = Partial<IUser>;

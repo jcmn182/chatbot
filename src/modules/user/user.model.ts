@@ -13,7 +13,6 @@ const UserSchema: Schema = new Schema({
         tokenUsage: { type: Number, required: false, default: 0 },
     },
     googleCalendar: {
-        accessToken: { type: String },
         refreshToken: { type: String },
         tokenExpiry: { type: Date || undefined },
         calendarId: { type: String },

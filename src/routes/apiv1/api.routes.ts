@@ -3,6 +3,7 @@ import { firebaseAuth } from '../../middlewares/auth';
 import usersRoutes from './users/users.routes';
 import assistant from './assistant/assistant.routes';
 import functionCallingRoutes from './functionCalling/functionCalling.routes';
+import googleRoutes from './google/google.calendar.routes';
 
 class ApiRoutes {
     public router: IRouter;
@@ -20,6 +21,7 @@ class ApiRoutes {
             firebaseAuth,
             functionCallingRoutes.router
         );
+        this.router.use('/calendar', firebaseAuth, googleRoutes.router);
     }
 }
 

@@ -9,6 +9,7 @@ import {
 } from './user.interfaces';
 import ApiError from '../errors/ApiError';
 import GoogleOAuthService from '../common/google/googleAuth.service';
+import GoogleCalendarService from '../common/google/googleCalendar.service';
 
 class UserServices {
     public static async getById(
@@ -37,25 +38,19 @@ class UserServices {
         return createdUser;
     }
 
-    static async connectUserCalendar(
+    public static async connectUserCalendar(
         calendarUserConectionInputs: IGoogleCalendarConnectionUser
     ): Promise<{ calendarId?: string }> {
-        const { userId, accessToken, refreshToken, redirectUri } =
-            calendarUserConectionInputs;
+        const { userId, refreshToken } = calendarUserConectionInputs;
         const user = await this.getById(userId);
         if (!user) {
             throw new ApiError(httpStatus.NOT_FOUND, 'User not found');
         }
 
-        const client = await GoogleOAuthService.fromTokens(
-            accessToken,
-            refreshToken,
-            redirectUri
-        );
-        const calendar = await GoogleOAuthService.getPrimaryCalendar(client);
+        const client = await GoogleOAuthService.getClient(refreshToken);
+        const calendar = await GoogleCalendarService.getPrimaryCalendar(client);
 
         user.googleCalendar = {
-            accessToken,
             refreshToken,
             tokenExpiry: undefined,
             calendarId: calendar.id || 'primary',
@@ -68,6 +63,17 @@ class UserServices {
         await user.save();
 
         return { calendarId: user.googleCalendar.calendarId };
+    }
+
+    public static async getUserRefreshToken(
+        userId: Types.ObjectId
+    ): Promise<string> {
+        const user = await this.getById(userId);
+        if (!user) {
+            throw new ApiError(httpStatus.NOT_FOUND, 'User not found');
+        }
+
+        return user.googleCalendar!.refreshToken;
     }
 }
 
