@@ -21,6 +21,7 @@ class GoogleCalendarController {
             calendar,
         });
     }
+
     public static async getCalendars(req: Request, res: Response) {
         const userId = new Types.ObjectId(req.userId);
         const refreshToken = await UserServices.getUserRefreshToken(userId);
@@ -32,13 +33,15 @@ class GoogleCalendarController {
             calendars,
         });
     }
-    public static async createEventWithMeet(req: Request, res: Response) {
-            const userId = new Types.ObjectId(req.userId);
-            const { summary, description, start, end, attendees } = req.body;
-            const refreshToken = await UserServices.getUserRefreshToken(userId);
-            const client = await GoogleOAuthService.getClient(refreshToken);
 
-            const { event, meetLink } = await GoogleCalendarService.createEventWithMeet(client, {
+    public static async createEventWithMeet(req: Request, res: Response) {
+        const userId = new Types.ObjectId(req.userId);
+        const { summary, description, start, end, attendees } = req.body;
+        const refreshToken = await UserServices.getUserRefreshToken(userId);
+        const client = await GoogleOAuthService.getClient(refreshToken);
+
+        const { event, meetLink } =
+            await GoogleCalendarService.createEventWithMeet(client, {
                 summary,
                 description,
                 start,
@@ -46,12 +49,12 @@ class GoogleCalendarController {
                 attendees,
             });
 
-            return res.status(httpStatus.OK).json({
-                success: true,
-                message: 'Event created successfully.',
-                event,
-                meetLink,
-            });
+        return res.status(httpStatus.OK).json({
+            success: true,
+            message: 'Event created successfully.',
+            event,
+            meetLink,
+        });
     }
 }
 

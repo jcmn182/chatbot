@@ -9,7 +9,10 @@ class GoogleCalendarRoutes {
 
         this.router.get('/', GoogleCalendarController.getCalendars);
 
-        this.router.post('/event', GoogleCalendarController.createEventWithMeet);
+        this.router.post(
+            '/event',
+            GoogleCalendarController.createEventWithMeet
+        );
     }
 }
 

@@ -3,7 +3,6 @@ import httpStatus from 'http-status';
 import { v4 as uuidv4 } from 'uuid';
 import { ApiError } from '../../errors';
 
-
 class GoogleCalendarService {
     static async getPrimaryCalendar(
         client: any
@@ -36,7 +35,7 @@ class GoogleCalendarService {
                 dateTime: eventDetails.end,
             },
             attendees: eventDetails.attendees
-                ? eventDetails.attendees.map(email => ({ email }))
+                ? eventDetails.attendees.map((email) => ({ email }))
                 : undefined,
             conferenceData: {
                 createRequest: {
@@ -53,17 +52,19 @@ class GoogleCalendarService {
         });
 
         const meetLink =
-        data.hangoutLink ||
-        data.conferenceData?.entryPoints?.find(
-            (ep: any) => ep.entryPointType === 'video'
-        )?.uri ||
-        null;
+            data.hangoutLink ||
+            data.conferenceData?.entryPoints?.find(
+                (ep: any) => ep.entryPointType === 'video'
+            )?.uri ||
+            null;
 
         if (!meetLink) {
-            throw new ApiError(httpStatus.BAD_REQUEST, 'No Meet link was generated for the event');
-
+            throw new ApiError(
+                httpStatus.BAD_REQUEST,
+                'No Meet link was generated for the event'
+            );
         }
-    
+
         return { event: data, meetLink };
     }
 
