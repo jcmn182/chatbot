@@ -2,6 +2,8 @@ import { google, calendar_v3 } from 'googleapis';
 import httpStatus from 'http-status';
 import { v4 as uuidv4 } from 'uuid';
 import { ApiError } from '../../errors';
+import CalendarFileBuilder from './googleCalendarFileBuilder';
+import { IcsFileManager } from '../plugins/icsFileManager';
 
 class GoogleCalendarService {
     static async getPrimaryCalendar(
@@ -22,17 +24,20 @@ class GoogleCalendarService {
             start: string;
             end: string;
             attendees?: string[];
+            timezone: string;
         }
-    ): Promise<{ event: calendar_v3.Schema$Event; meetLink: string }> {
+    ): Promise<any> {
         const calendar = google.calendar({ version: 'v3', auth: client });
         const event: calendar_v3.Schema$Event = {
             summary: eventDetails.summary,
             description: eventDetails.description,
             start: {
                 dateTime: eventDetails.start,
+                timeZone: eventDetails.timezone,
             },
             end: {
                 dateTime: eventDetails.end,
+                timeZone: eventDetails.timezone,
             },
             attendees: eventDetails.attendees
                 ? eventDetails.attendees.map((email) => ({ email }))
@@ -65,7 +70,36 @@ class GoogleCalendarService {
             );
         }
 
-        return { event: data, meetLink };
+        const fullEventDetails = {
+            ...eventDetails,
+            location: meetLink,
+        };
+        const appleKey = `calendar/${uuidv4()}-apple.ics`;
+        const googleKey = `calendar/${uuidv4()}-google.ics`;
+
+        const appleCalendarFile: string =
+            CalendarFileBuilder.generateAppleCalendarICS(fullEventDetails);
+        const googleCalendarFile: string =
+            CalendarFileBuilder.generateGoogleCalendarICS(fullEventDetails);
+
+        const appleCalendarICS = await IcsFileManager.uploadFile(
+            appleCalendarFile,
+            appleKey
+        );
+        const googleCalendarICS = await IcsFileManager.uploadFile(
+            googleCalendarFile,
+            googleKey
+        );
+
+        console.log(`Apple Calendar ICS uploaded to: ${appleCalendarICS}`);
+        console.log(`Google Calendar ICS uploaded to: ${googleCalendarICS}`);
+
+        return {
+            event: data,
+            meetLink,
+            appleCalendarICS,
+            googleCalendarICS,
+        };
     }
 
     static async createCalendar(

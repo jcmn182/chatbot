@@ -4,7 +4,7 @@ import fs from 'fs';
 import config from 'config';
 import httpStatus from 'http-status';
 import { Types } from 'mongoose';
-import { ApiError } from '../../../errors';
+import { ApiError } from '../../errors';
 import {
     ASSISTANT_INSTRUCTIONS,
     IDoParams,
@@ -14,9 +14,12 @@ import {
     LastMessage,
     ThreadResponse,
     UpdateAssistant,
-} from '../../../assistant/assistant.interface';
+} from '../../assistant/assistant.interface';
 import functionsDefinitions from './functionCalling/functions';
-import { storeUserData } from './functionCalling/toolsDefinition';
+import {
+    scheduleMeeting,
+    storeUserData,
+} from './functionCalling/toolsDefinition';
 
 function throwApiError() {
     throw new ApiError(
@@ -91,7 +94,11 @@ class OpenAI {
                 model: 'gpt-4o-mini-2024-07-18',
                 name,
                 description: `Assistant created by user ${user_id}`,
-                tools: [{ type: 'file_search' }, storeUserData],
+                tools: [
+                    { type: 'file_search' },
+                    storeUserData,
+                    scheduleMeeting,
+                ],
             });
         return assistantResponse;
     }

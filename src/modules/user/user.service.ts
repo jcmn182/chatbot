@@ -65,15 +65,19 @@ class UserServices {
         return { calendarId: user.googleCalendar.calendarId };
     }
 
-    public static async getUserRefreshToken(
-        userId: Types.ObjectId
-    ): Promise<string> {
+    public static async getUserMeetingData(userId: Types.ObjectId): Promise<{
+        refreshToken: string;
+        timezone: string;
+    }> {
         const user = await this.getById(userId);
         if (!user) {
             throw new ApiError(httpStatus.NOT_FOUND, 'User not found');
         }
 
-        return user.googleCalendar!.refreshToken;
+        return {
+            refreshToken: user.googleCalendar!.refreshToken,
+            timezone: user.timeZone || 'America/Mexico_City',
+        };
     }
 }
 

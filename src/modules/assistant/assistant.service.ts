@@ -7,7 +7,7 @@ import {
     ThreadResponse,
     IClientData,
 } from './assistant.interface';
-import openAI from '../common/plugins/openai/openAI';
+import openAI from '../common/openai/openAI';
 import { ApiError } from '../errors';
 import Assistant from './assistant.model';
 import UserServices from '../user/user.service';
