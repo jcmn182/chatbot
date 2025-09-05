@@ -26,13 +26,3 @@ export function createAssistant() {
         body('name').isString().withMessage('name must be a string'),
     ]);
 }
-
-export function uploadFileValidation() {
-    return createValidation([
-        body('id')
-            .isMongoId()
-            .withMessage('id must be a valid id')
-            .notEmpty()
-            .withMessage('id is required'),
-    ]);
-}

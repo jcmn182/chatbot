@@ -3,7 +3,6 @@ import ChatController from './assistant.controller';
 import {
     chatValidation,
     createAssistant,
-    uploadFileValidation,
 } from '../../../modules/assistant/assistant.validation';
 import fileUploadMiddleware from '../../../middlewares/fileUploadMiddleware';
 
@@ -14,7 +13,6 @@ class ChatRoutes {
         this.router.post('/chat', chatValidation(), ChatController.chat);
         this.router.post(
             '/upload',
-            uploadFileValidation(),
             fileUploadMiddleware('file'),
             ChatController.uploadFile
         );

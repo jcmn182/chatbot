@@ -2,6 +2,7 @@ import { Router } from 'express';
 import UserController from './users.controller';
 import { CreateUserValidations } from '../../../modules/user/user.validation';
 import catchAsync from '../../../modules/common/plugins/catchAsync';
+import { firebaseAuth } from '../../../middlewares/auth';
 
 class UserRoutes {
     public router: Router = Router();
@@ -11,6 +12,7 @@ class UserRoutes {
 
         this.router.post(
             '/calendar/google/connect',
+            firebaseAuth,
             catchAsync(UserController.connectGoogleCalendar)
         );
     }

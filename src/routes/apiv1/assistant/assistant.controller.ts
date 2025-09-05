@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import httpStatus from 'http-status';
 import fs from 'fs';
 import AssistantServices from '../../../modules/assistant/assistant.service';
-import openAI from '../../../modules/common/plugins/openai/openAI';
+import openAI from '../../../modules/common/openai/openAI';
 import {
     IChatParams,
     INewFile,

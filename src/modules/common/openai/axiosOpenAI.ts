@@ -1,5 +1,5 @@
 import axios, { AxiosInstance, AxiosResponse } from 'axios';
-import ApiError from '../../../errors/ApiError';
+import ApiError from '../../errors/ApiError';
 
 class OpenAI {
     client: AxiosInstance;

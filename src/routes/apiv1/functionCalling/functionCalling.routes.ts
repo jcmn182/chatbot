@@ -9,6 +9,11 @@ class FunctionCallingRoutes {
             '/storeUserData',
             FunctionCallingController.storeUserData
         );
+
+        this.router.post(
+            '/scheduleMeeting',
+            FunctionCallingController.createEventWithMeet
+        );
     }
 }
 

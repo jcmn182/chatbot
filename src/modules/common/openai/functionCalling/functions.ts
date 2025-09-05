@@ -1,5 +1,5 @@
-import { IHeaders } from '../../../../assistant/assistant.interface';
-import connectionAssistant from '../../connectionAssistant';
+import { IHeaders } from '../../../assistant/assistant.interface';
+import connectionAssistant from '../../plugins/connectionAssistant';
 
 async function sendToApi(endpoint: string, headers: IHeaders, body: any) {
     try {
@@ -18,8 +18,15 @@ async function storeUserData(arg: any, headers: IHeaders) {
     return response;
 }
 
+async function scheduleMeeting(arg: any, headers: IHeaders) {
+    const endpoint = '/assistant/v1/functions/scheduleMeeting';
+    const response = await sendToApi(endpoint, headers, arg);
+    return response;
+}
+
 const functionsDefinitions = {
     storeUserData,
+    scheduleMeeting,
 };
 
 export default functionsDefinitions;
