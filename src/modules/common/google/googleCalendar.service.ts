@@ -3,7 +3,7 @@ import httpStatus from 'http-status';
 import { v4 as uuidv4 } from 'uuid';
 import { ApiError } from '../../errors';
 import CalendarFileBuilder from './googleCalendarFileBuilder';
-import { IcsFileManager } from '../plugins/icsFileManager';
+import IcsFileManager from '../plugins/icsFileManager';
 
 class GoogleCalendarService {
     static async getPrimaryCalendar(
@@ -90,9 +90,6 @@ class GoogleCalendarService {
             googleCalendarFile,
             googleKey
         );
-
-        console.log(`Apple Calendar ICS uploaded to: ${appleCalendarICS}`);
-        console.log(`Google Calendar ICS uploaded to: ${googleCalendarICS}`);
 
         return {
             event: data,
