@@ -10,6 +10,7 @@ export interface IUserGoogleCalendar {
 export interface IUserDocument extends IUser, Document {
     _id: Types.ObjectId;
     googleCalendar?: IUserGoogleCalendar;
+    
 }
 
 export interface IUser {
@@ -17,11 +18,13 @@ export interface IUser {
     name: string;
     email: string;
     timeZone: string;
-    createAt: Date;
     active?: boolean;
     stats?: {
         tokenUsage: number;
     };
+    webResources?: string[];
+    filesIds?: string[];
+    filesNames?: string[];
     googleCalendar?: IUserGoogleCalendar;
 }
 

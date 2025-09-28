@@ -7,14 +7,13 @@ import Firebase from '../../../modules/common/plugins/firebase';
 
 class UserController {
     public static async create(req: Request, res: Response): Promise<void> {
-        const { name, email, timeZone, password, createAt } = req.body;
+        const { name, email, timeZone, password } = req.body;
         const userId = new Types.ObjectId();
         const user: IUser = {
             _id: userId,
             name,
             email,
             timeZone,
-            createAt,
         };
 
         const createdUser = await UserServices.create(user);

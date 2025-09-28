@@ -14,7 +14,7 @@ const s3 = new S3Client({
     },
 });
 
-export class IcsFileManager {
+class IcsFileManager {
     static async uploadFile(
         filePath: string,
         key: string,
@@ -39,3 +39,5 @@ export class IcsFileManager {
         return presignedUrl;
     }
 }
+
+export default IcsFileManager;
