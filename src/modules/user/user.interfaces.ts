@@ -10,7 +10,6 @@ export interface IUserGoogleCalendar {
 export interface IUserDocument extends IUser, Document {
     _id: Types.ObjectId;
     googleCalendar?: IUserGoogleCalendar;
-    
 }
 
 export interface IUser {
